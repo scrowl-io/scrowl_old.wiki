@@ -7,6 +7,7 @@ Our docker images are hosted on Dockerhub public registry.
 If you would like to update a module or change something in the image itself you can do so locally first to test out your changes. 
 
 
+**NOTE: You must have access to the registry before you can push to it. If you don't, please ask one of the team members.**
 ---
 
 
