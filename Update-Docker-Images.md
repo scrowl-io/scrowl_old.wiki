@@ -18,10 +18,10 @@ I’ll go through adding a node module scenario:
         1. While the project is running, click the Docker extension in VS Code
         2. Right click on the image (Has a green play icon on the right)
         3. Choose the `Attach shell` option
-           1. ![Screen Shot 2021-12-17 at 7 47 43 AM](https://user-images.githubusercontent.com/93738190/146549123-3994bfe1-0311-4959-8025-efd224c66955.png)
+           1. ![Screen Shot 2021-12-21 at 8 22 13 AM](https://user-images.githubusercontent.com/93738190/146937120-e21620cf-d603-4923-94ff-70067bcd5a81.png)
         4. The integrated terminal will open with a connection to the container
     2. Once in, simply install as you would on your host machine
-        1. `npx yarn add <THE_MODULE>`
+        1. `yarn add -D <THE_MODULE>`
 2. Once installed you can verify by checking the `package.json` file and confirming it is added.
 3. If necessary, restart the project
     1. If you are running the project in the foreground
@@ -32,6 +32,7 @@ I’ll go through adding a node module scenario:
 4. Now that you have tested things out and you are ready to publish the new image to the registry, check the version number in the registry (link is located above).
     1. `make updateNodeImage versionTag=v<ADD_VERSION>`
     2. Please note that the we do add the letter `v` in front of the version number and we use semver.
+       1. If its just node module changes then its a patch and not a minor or a major change to the docker image.
 5. That’s it, if it didn't fail, you should see your new image up on the registry.
 6. To use the new hosted image and not the local one be sure to do a hard restart
     1. `make start startOver=true`
